@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Railway Express</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header class="header fade-in">
+            <div class="logo">
+                <i class="fas fa-train train-icon"></i>
+                <h1>Railway Express</h1>
+            </div>
+            <nav class="nav">
+                <a href="dashboard.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+                <a href="booking.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> New Booking
+                </a>
+                <button onclick="logout()" class="btn btn-outline glow-on-hover">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </header>
+        
+        <main class="bookings-main">
+            <div class="auth-container slide-in" style="max-width: 1000px;">
+                <div class="auth-header">
+                    <div class="header-icon">
+                        <i class="fas fa-history train-spin"></i>
+                    </div>
+                    <h1>My Bookings</h1>
+                    <h2>Travel History & Upcoming Journeys</h2>
+                    <p>Manage your train bookings and travel history</p>
+                </div>
+                
+                <div class="booking-filters">
+                    <button class="filter-btn active" onclick="filterBookings('all')">All Bookings</button>
+                    <button class="filter-btn" onclick="filterBookings('upcoming')">Upcoming</button>
+                    <button class="filter-btn" onclick="filterBookings('completed')">Completed</button>
+                    <button class="filter-btn" onclick="filterBookings('cancelled')">Cancelled</button>
+                </div>
+                
+                <div id="bookingsList" class="bookings-list">
+                    <!-- Bookings will be loaded dynamically -->
+                </div>
+                
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>No Bookings Found</h3>
+                    <p>You haven't made any bookings yet. Start your journey today!</p>
+                    <a href="booking.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Book Your First Ticket
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="animations.js"></script>
+    <script src="bookings-page.js"></script>
+</body>
+</html>

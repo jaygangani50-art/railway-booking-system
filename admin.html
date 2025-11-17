@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard - JaySem (Full CRUD)</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">JS</div>
+      <div class="title">JaySem Admin</div>
+    </div>
+    <nav class="nav">
+      <a class="active" data-section="dashboard">Dashboard</a>
+      <a data-section="trains">Trains</a>
+      <a data-section="users">Users</a>
+      <a data-section="tickets">Tickets</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <button id="toggleBtn" aria-label="Toggle sidebar">☰</button>
+      <div class="search">
+        <input id="globalSearch" placeholder="Search trains, users, bookings..." />
+      </div>
+      <div class="profile">Admin</div>
+    </header>
+
+    <section class="content" id="content">
+      <!-- Dashboard -->
+      <div class="section" id="dashboard">
+        <h2>Overview</h2>
+        <div class="cards">
+          <div class="card stat" data-key="trains">
+            <div class="card-title">Trains</div>
+            <div class="card-value" id="cntTrains">0</div>
+          </div>
+          <div class="card stat" data-key="users">
+            <div class="card-title">Users</div>
+            <div class="card-value" id="cntUsers">0</div>
+          </div>
+          <div class="card stat" data-key="bookings">
+            <div class="card-title">Bookings</div>
+            <div class="card-value" id="cntBookings">0</div>
+          </div>
+          <div class="card stat" data-key="earnings">
+            <div class="card-title">Earnings</div>
+            <div class="card-value" id="cntEarnings">₹0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Bookings</h3>
+          <div class="table-wrap"><table id="tblRecent"><thead><tr><th>ID</th><th>User</th><th>Train</th><th>Status</th><th>Amount</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Trains -->
+      <div class="section hidden" id="trains">
+        <h2>Train Management</h2>
+        <div class="actions">
+          <button id="btnAddTrain">+ Add Train</button>
+          <input id="searchTrain" placeholder="Search train by name or id" />
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table id="tblTrains"><thead><tr><th>ID</th><th>Name</th><th>From</th><th>To</th><th>Fare</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div class="section hidden" id="users">
+        <h2>User Management</h2>
+        <div class="actions">
+          <button id="exportUsers">Export Users</button>
+          <input id="searchUser" placeholder="Search users..." />
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table id="tblUsers"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Tickets -->
+      <div class="section hidden" id="tickets">
+        <h2>Ticket / Booking Management</h2>
+        <div class="actions">
+          <input id="searchTicket" placeholder="Search tickets..." />
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table id="tblTickets"><thead><tr><th>ID</th><th>User</th><th>Train</th><th>Status</th><th>Amount</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal (single reusable modal) -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modal">
+      <h3 id="modalTitle">Edit</h3>
+      <form id="modalForm">
+        <div id="modalBody"></div>
+        <div class="modal-actions">
+          <button type="button" id="modalCancel" class="action-small">Cancel</button>
+          <button type="submit" id="modalSave" class="action-small">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Keep minimal seed data if missing (safe fallback)
+    if(!localStorage.getItem('trains')) {
+      const demoTrains = [
+        {id: 'T101', name: 'Express A', from:'City A', to:'City B', fare:450, location:'Platform 1'},
+        {id: 'T102', name: 'Express B', from:'City C', to:'City D', fare:700, location:'Platform 2'}
+      ];
+      localStorage.setItem('trains', JSON.stringify(demoTrains));
+    }
+    if(!localStorage.getItem('users')){
+      const users = [{id:'U1',name:'Harsh',email:'harsh@example.com',phone:'9999999999'},{id:'U2',name:'Asha',email:'asha@example.com',phone:'8888888888'}];
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    if(!localStorage.getItem('bookings')){
+      const bookings = [{id:'B1',userId:'U1',trainId:'T101',status:'confirmed',amount:450},{id:'B2',userId:'U2',trainId:'T102',status:'pending',amount:700}];
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+    }
+  </script>
+
+  <script src="admin.js"></script>
+</body>
+</html>

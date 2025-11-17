@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Railway Express</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ===== SAME THEME AS DASHBOARD ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #00416A, #E4E5E6);
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #222;
+  overflow: hidden;
+}
+
+/* Animated background like dashboard */
+.animated-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+.floating-shapes .shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite alternate;
+}
+.shape-1 {
+  width: 250px; height: 250px;
+  top: -70px; left: -70px;
+  background: #0078AA;
+}
+.shape-2 {
+  width: 300px; height: 300px;
+  bottom: -90px; right: -90px;
+  background: #00416A;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(25px); }
+}
+
+/* ===== Login Box ===== */
+.login-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 45px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  animation: fadeIn 0.8s ease;
+}
+.login-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Logo and Heading ===== */
+.login-box .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.train-icon {
+  font-size: 32px;
+  color: #00416A;
+  animation: trainMove 2s ease-in-out infinite;
+}
+@keyframes trainMove {
+  0%,100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+h1 {
+  color: #00416A;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+h2 {
+  font-weight: 500;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* ===== Input Fields ===== */
+.form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 6px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.3s;
+}
+input:focus {
+  border-color: #00416A;
+  box-shadow: 0 0 6px rgba(0,65,106,0.4);
+  outline: none;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: #00416A;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  background: #0078AA;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,65,106,0.3);
+}
+
+/* ===== Links ===== */
+p {
+  margin-top: 20px;
+  font-size: 14px;
+}
+a {
+  color: #00416A;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover {
+  color: #0078AA;
+  text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+  <!-- Animated background same as dashboard -->
+  <div class="animated-bg">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+  </div>
+
+  <!-- Login Card -->
+  <div class="login-box">
+    <div class="logo">
+      <i class="fas fa-train train-icon"></i>
+      <h1>Railway Express</h1>
+    </div>
+    <h2>Login to Your Account</h2>
+
+    <form action="login_process_fixed.php" method="POST">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <p>Don’t have an account? <a href="signup.html">Create one</a></p>
+  </div>
+</body>
+</html>

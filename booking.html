@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Train - Railway Express</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #00416A, #E4E5E6);
+      color: #333;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .floating-shapes .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      background: rgba(255, 255, 255, 0.3);
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .shape-1 { width: 150px; height: 150px; top: 15%; left: 10%; }
+    .shape-2 { width: 200px; height: 200px; bottom: 10%; right: 10%; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-25px); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 60px auto;
+      background: #ffffffee;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #00416A;
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+    }
+
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    select, button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    select:hover {
+      border-color: #00416A;
+      box-shadow: 0 0 10px rgba(0, 65, 106, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #00416A, #0078AA);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 0 3px 15px rgba(0, 65, 106, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(0, 65, 106, 0.5);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    th {
+      background: linear-gradient(135deg, #00416A, #0078AA);
+      color: white;
+      padding: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    tr:hover td {
+      background: #f4faff;
+      transform: scale(1.01);
+    }
+
+    .btn-book {
+      background: linear-gradient(135deg, #00416A, #0078AA);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 12px rgba(0, 65, 106, 0.3);
+    }
+
+    .btn-book:hover {
+      background: linear-gradient(135deg, #0078AA, #00B4DB);
+      transform: scale(1.05);
+      box-shadow: 0 4px 18px rgba(0, 120, 170, 0.4);
+    }
+
+    .fare {
+      color: #009432;
+      font-weight: 600;
+    }
+
+    .class-type {
+      color: #00416A;
+      font-weight: bold;
+    }
+
+    a.back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      color: #00416A;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a.back-btn:hover {
+      color: #0078AA;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="animated-bg">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1><i class="fas fa-train"></i> Search & Book Trains</h1>
+
+    <div class="filter-section">
+      <select id="fromStation">
+        <option value="">From</option>
+        <option>Mumbai</option><option>Delhi</option><option>Chennai</option>
+        <option>Kolkata</option><option>Ahmedabad</option><option>Pune</option>
+        <option>Bangalore</option><option>Jaipur</option><option>Lucknow</option>
+      </select>
+
+      <select id="toStation">
+        <option value="">To</option>
+        <option>Mumbai</option><option>Delhi</option><option>Chennai</option>
+        <option>Kolkata</option><option>Ahmedabad</option><option>Pune</option>
+        <option>Bangalore</option><option>Jaipur</option><option>Lucknow</option>
+      </select>
+
+      <button onclick="filterTrains()"><i class="fas fa-search"></i> Search</button>
+    </div>
+
+    <table id="trainTable">
+      <thead>
+        <tr>
+          <th>Train No</th>
+          <th>Train Name</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Class</th>
+          <th>Fare</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <a href="dashbord.php" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    const trains = [
+      { no: "12951", name: "Mumbai Rajdhani Express", from: "Mumbai", to: "Delhi", depart: "16:00", arrive: "08:35", class: "1A", fare: "₹2450" },
+      { no: "12009", name: "Shatabdi Express", from: "Ahmedabad", to: "Mumbai", depart: "06:30", arrive: "12:45", class: "CC", fare: "₹920" },
+      { no: "12627", name: "Karnataka Express", from: "Bangalore", to: "Delhi", depart: "07:20", arrive: "08:45 (next day)", class: "2A", fare: "₹1820" },
+      { no: "22413", name: "Maharaja Express", from: "Delhi", to: "Agra", depart: "07:00", arrive: "09:30", class: "Luxury", fare: "₹5800" },
+      { no: "12302", name: "Kolkata Rajdhani", from: "Delhi", to: "Kolkata", depart: "16:55", arrive: "10:50", class: "1A", fare: "₹2380" },
+      { no: "12925", name: "Paschim Express", from: "Mumbai", to: "Amritsar", depart: "11:25", arrive: "20:45 (next day)", class: "2A", fare: "₹1760" },
+      { no: "12617", name: "Mangala Express", from: "Ernakulam", to: "Delhi", depart: "13:15", arrive: "10:20 (next day)", class: "3A", fare: "₹1620" },
+      { no: "22120", name: "Indore Duronto Express", from: "Indore", to: "Pune", depart: "23:00", arrive: "07:10", class: "2A", fare: "₹1340" }
+    ];
+
+    function renderTrains(list) {
+      const tbody = document.querySelector("#trainTable tbody");
+      tbody.innerHTML = "";
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9">🚫 No trains found for this route.</td></tr>`;
+        return;
+      }
+      list.forEach((t) => {
+        const row = `
+          <tr>
+            <td>${t.no}</td>
+            <td>${t.name}</td>
+            <td>${t.from}</td>
+            <td>${t.to}</td>
+            <td>${t.depart}</td>
+            <td>${t.arrive}</td>
+            <td class="class-type">${t.class}</td>
+            <td class="fare">${t.fare}</td>
+            <td><button class="btn-book" onclick="bookTrain('${t.name}')">Book</button></td>
+          </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function filterTrains() {
+      const from = document.getElementById("fromStation").value;
+      const to = document.getElementById("toStation").value;
+      const filtered = trains.filter(
+        t =>
+          (!from || t.from === from) &&
+          (!to || t.to === to)
+      );
+      renderTrains(filtered);
+    }
+
+    function bookTrain(name) {
+      alert(`🎟️ Ticket booked successfully for "${name}"!`);
+    }
+
+    renderTrains(trains);
+  </script>
+</body>
+</html>

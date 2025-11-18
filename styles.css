@@ -13,6 +13,66 @@ body {
   overflow-x: hidden;
 }
 
+/* Recent Bookings Card - Enhanced for better readability */
+.recent-card {
+  background: #ffffff;
+  color: #111;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.08);
+  overflow: auto;
+}
+
+.recent-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.recent-card th {
+  background: transparent;
+  color: #333;
+  text-align: left;
+  padding: 10px 8px;
+  font-weight: 700;
+  border-bottom: 2px solid #e1e5e9;
+}
+
+.recent-card td {
+  padding: 10px 8px;
+  color: #111;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Allow long text to wrap within the cell instead of overflowing */
+.recent-card td,
+.recent-card th {
+  word-break: break-word;
+  white-space: normal;
+}
+
+.recent-card td:nth-child(2) {
+  white-space: normal;
+}
+
+.recent-card .no-bookings {
+  color: #666;
+  text-align: center;
+  padding: 2rem 1rem;
+  font-style: italic;
+}
+
+.recent-card tr:hover {
+  background: #f8f9fa;
+  transition: background 0.2s ease;
+}
+
+.recent-card tr:last-child td {
+  border-bottom: none;
+}
+
 /* Animated Background */
 .animated-bg {
   position: fixed;

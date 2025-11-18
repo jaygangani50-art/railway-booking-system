@@ -37,11 +37,12 @@ $stmt->close();
             overflow:auto;
         }
         .recent-card table{width:100%; border-collapse:collapse; margin-top:8px; font-size:14px}
-        .recent-card th{background:transparent; color:#333; text-align:left; padding:10px 8px; font-weight:700}
-        .recent-card td{padding:10px 8px; color:#111; vertical-align:middle}
+        .recent-card th{background:transparent; color:#333; text-align:left; padding:8px; font-weight:700}
+        .recent-card td{padding:8px; color:#111; vertical-align:middle}
         /* Allow long text to wrap within the cell instead of overflowing */
         .recent-card td, .recent-card th { word-break:break-word; white-space:normal }
         .recent-card .no-bookings{color:#666}
+        .recent-card td:nth-child(2){white-space:normal}
         @media (max-width:800px){ .recent-card th, .recent-card td{font-size:13px;padding:6px} }
     </style>
 </head>
@@ -210,25 +211,12 @@ $stmt->close();
         </div>
     </div>
 
-    <script>
-    function openPNRPopup() {
-        document.getElementById("pnrPopup").style.display = "flex";
-    }
-    function closePNRPopup() {
-        document.getElementById("pnrPopup").style.display = "none";
-    }
-    function checkPNR() {
-        const pnr = document.getElementById("pnrInput").value.trim();
-        const resultBox = document.getElementById("pnrResult");
-        if (pnr === "") {
-            resultBox.innerHTML = "<p style='color:red'>⚠️ Please enter a valid PNR number.</p>";
-            return;
-        }
-        if (pnr.startsWith("12")) resultBox.innerHTML = "<p style='color:green'>✅ PNR "+pnr+" - Confirmed</p>";
-        else if (pnr.startsWith("34")) resultBox.innerHTML = "<p style='color:orange'>🟡 Waiting List</p>";
-        else resultBox.innerHTML = "<p>ℹ️ Status not found.</p>";
-    }
-    </script>
+      <script>
+      function openPNRPopup(){document.getElementById('pnrPopup').style.display='flex'}
+      function closePNRPopup(){document.getElementById('pnrPopup').style.display='none'}
+      function checkPNR(){const pnr=document.getElementById('pnrInput').value.trim();const resultBox=document.getElementById('pnrResult');if(pnr===''){resultBox.innerHTML="<p style='color:red'>⚠️ Please enter a valid PNR number.</p>";return;}resultBox.innerHTML='<p style="color:#666">Checking…</p>';fetch('pnr_status.php?format=json&pnr='+encodeURIComponent(pnr),{headers:{'Accept':'application/json'}}).then(r=>r.json()).then(data=>{if(data&&data.ok){resultBox.innerHTML='<div style="padding:10px;background:#f6f8fa;border-radius:6px"><div><strong>PNR:</strong> '+escapeHtml(data.pnr)+'</div><div><strong>Train:</strong> '+escapeHtml(data.train||'N/A')+'</div><div><strong>Seat:</strong> '+escapeHtml(data.seat||'N/A')+'</div><div><strong>Date:</strong> '+escapeHtml(data.travel_date||'N/A')+'</div><div><strong>Status:</strong> '+escapeHtml(data.status||'Unknown')+'</div></div>'}else if(data&&data.message){resultBox.innerHTML='<div style="color:crimson">'+escapeHtml(data.message)+'</div>'}else{resultBox.innerHTML='<div style="color:crimson">PNR status unavailable</div>'}}).catch(err=>{console.error(err);resultBox.innerHTML='<p style="color:red">Error fetching PNR status.</p>'})}
+      function escapeHtml(s){if(!s) return'';return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]})}
+      </script>
     <!-- External dashboard scripts (from dashbord.html) -->
     <script src="auth.js"></script>
     <script src="animations.js"></script>
